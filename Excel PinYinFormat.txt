@@ -1,0 +1,69 @@
+Function ConvertPinyinFormat(pinyinStr As String) As String
+    ' 定义声调字符与无调字符的对应关系
+    Dim toneDict As Object
+    Set toneDict = CreateObject("Scripting.Dictionary")
+    
+    ' 元音a的声调处理
+    toneDict.Add "ā", "a"
+    toneDict.Add "á", "a"
+    toneDict.Add "ǎ", "a"
+    toneDict.Add "à", "a"
+    
+    ' 元音e的声调处理
+    toneDict.Add "ē", "e"
+    toneDict.Add "é", "e"
+    toneDict.Add "ě", "e"
+    toneDict.Add "è", "e"
+    
+    ' 元音i的声调处理
+    toneDict.Add "ī", "i"
+    toneDict.Add "í", "i"
+    toneDict.Add "ǐ", "i"
+    toneDict.Add "ì", "i"
+    
+    ' 元音o的声调处理
+    toneDict.Add "ō", "o"
+    toneDict.Add "ó", "o"
+    toneDict.Add "ǒ", "o"
+    toneDict.Add "ò", "o"
+    
+    ' 元音u的声调处理
+    toneDict.Add "ū", "u"
+    toneDict.Add "ú", "u"
+    toneDict.Add "ǔ", "u"
+    toneDict.Add "ù", "u"
+    
+    ' 元音ü的声调处理
+    toneDict.Add "ǖ", "ü"
+    toneDict.Add "ǘ", "ü"
+    toneDict.Add "ǚ", "ü"
+    toneDict.Add "ǜ", "ü"
+    
+    Dim result As String
+    Dim i As Long
+    
+    ' 首先移除所有声调符号
+    result = pinyinStr
+    For Each key In toneDict.Keys
+        result = Replace(result, key, toneDict(key))
+    Next key
+    
+    ' 按空格分割姓和名
+    Dim nameParts() As String
+    nameParts = Split(result, " ")
+    
+    Dim finalResult As String
+    finalResult = ""
+    
+    ' 对每个部分进行首字母大写处理
+    For i = 0 To UBound(nameParts)
+        If Len(nameParts(i)) > 0 Then
+            finalResult = finalResult & UCase(Left(nameParts(i), 1)) & LCase(Mid(nameParts(i), 2))
+            If i < UBound(nameParts) Then
+                finalResult = finalResult & " "
+            End If
+        End If
+    Next i
+    
+    ConvertPinyinFormat = finalResult
+End Function
